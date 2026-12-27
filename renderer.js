@@ -1,5 +1,4 @@
-import { SmartSpectraSDK } from '@smartspectra/node-sdk/renderer';
-import { breathingMetrics } from '@smartspectra/node-sdk';
+import { SmartSpectraSDK } from '@smartspectra/node-sdk/renderer';import { breathingMetrics } from '@smartspectra/node-sdk/renderer';
 import { decodeMetrics } from '@smartspectra/node-sdk/messages';
 
 const $ = id => document.getElementById(id);
