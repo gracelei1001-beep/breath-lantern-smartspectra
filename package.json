@@ -1,0 +1,18 @@
+{
+  "name": "breath-lantern-smartspectra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Consent-first breathing lightscape built with the Presage SmartSpectra Node/Electron SDK.",
+  "main": "main.js",
+  "scripts": {
+    "build": "esbuild renderer.js --bundle --outfile=dist/renderer.bundle.js --platform=browser --format=iife --log-level=warning",
+    "start": "npm run build && electron ."
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "latest"
+  },
+  "devDependencies": {
+    "electron": "43.8.1",
+    "esbuild": "^0.25.0"
+  }
+}
