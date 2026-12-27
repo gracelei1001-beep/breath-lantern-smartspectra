@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; media-src blob:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breath Lantern</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PRESAGE SMARTSPECTRA · ROUND TWO</p>
+        <h1>Breath Lantern</h1>
+        <p class="lede">A quiet lightscape that responds to your live breathing signal.</p>
+      </div>
+      <div class="status-pill"><span id="status-dot" class="dot idle"></span><span id="status">Ready</span></div>
+    </header>
+    <section class="consent card">
+      <div><strong>Camera consent</strong><p>Start only when you choose. Frames stay in the SDK pipeline and are not recorded or uploaded by this app.</p></div>
+      <label class="key-field"><span>Presage API key</span><input id="api-key" type="password" autocomplete="off" placeholder="Paste for this session only"></label>
+    </section>
+    <section class="stage card">
+      <div class="stage-copy">
+        <span class="tag">LIVE SIGNAL → LIGHT</span>
+        <h2>Find your steady glow.</h2>
+        <p id="validation">Enter your API key, then start the camera. Sit in even light with your face inside the frame.</p>
+        <div class="controls"><button id="start" class="primary">Start sensing</button><button id="stop" disabled>Release camera</button></div>
+        <div class="metrics">
+          <div><span>Breathing rate</span><strong><span id="breathing-value">—</span> <small>BR/min</small></strong></div>
+          <div><span>Latest signal</span><strong><span id="signal-value">—</span> <small>live</small></strong></div>
+          <div><span>Last update</span><strong id="signal-time">waiting</strong></div>
+        </div>
+      </div>
+      <div class="lantern-wrap"><div id="orb" class="orb"><div class="orb-core"></div><div class="ring ring-a"></div><div class="ring ring-b"></div></div><span class="lantern-caption">your signal shapes the light</span></div>
+    </section>
+    <section class="camera card"><div class="camera-title"><span>Camera preview</span><span class="muted">Local preview only</span></div><video id="preview" autoplay playsinline muted></video></section>
+    <footer><span>Breath Lantern uses SmartSpectra breathing metrics for an interactive experience.</span><span>No diagnosis · No treatment · No covert monitoring</span></footer>
+  </main>
+  <script src="./dist/renderer.bundle.js"></script>
+</body>
+</html>
